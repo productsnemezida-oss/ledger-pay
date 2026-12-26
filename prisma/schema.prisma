@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+model Wallet {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique
+  passwordHash String
+  balance      Int       @default(100000)
+  payments     Payment[]
+}
+
+model Payment {
+  id        String    @id @default(uuid()) @db.Uuid
+  walletId  String    @db.Uuid
+  wallet    Wallet    @relation(fields: [walletId], references: [id])
+  key       String    @db.VarChar(96)
+  amount    Int
+  reference String    @db.VarChar(80)
+  status    Status    @default(PENDING)
+  createdAt DateTime  @default(now())
+  settledAt DateTime?
+  debit     Debit?
+
+  @@unique([walletId, key])
+  @@index([walletId, createdAt])
+}
+
+model Debit {
+  paymentId String   @id @db.Uuid
+  payment   Payment  @relation(fields: [paymentId], references: [id])
+  amount    Int
+  createdAt DateTime @default(now())
+}

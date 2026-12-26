@@ -1,0 +1,38 @@
+{
+  "name": "ledger-pay",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "prisma generate",
+    "build": "tsc",
+    "start": "node dist/src/main.js",
+    "dev": "npm run build && node --watch dist/src/main.js",
+    "migrate": "prisma migrate deploy",
+    "test": "npm run build && node --test dist/test/unit.test.js",
+    "test:integration": "npm run build && node --test dist/test/integration.test.js",
+    "format": "prettier --write src test"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/jwt": "^11",
+    "@nestjs/platform-express": "^11",
+    "@nestjs/swagger": "^11",
+    "@prisma/client": "6.19.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "dotenv": "^17",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "prettier": "^3",
+    "prisma": "6.19.3",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "deepmerge-ts": "8.0.0"
+  }
+}
